@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, useEffect } from "react";
 import "./App.css";
 import confetti from "canvas-confetti";
 import Square from "./components/Square";
@@ -19,6 +19,10 @@ function App() {
     return turnFromStorage ?? constant.turns.x;
   });
   const [winner, setWinner] = useState<string | null | boolean>(null);
+
+  useEffect(() => {
+    console.log("useEfect hook test");
+  }, [winner]);
 
   const updateBoard: (index: number) => void = (index) => {
     if (board[index] || winner) return;
